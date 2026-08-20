@@ -52,21 +52,30 @@ To host this website for free on **GitHub Pages**:
 
 ```text
 .
-├── index.html              # Main landing page (entry point for GitHub Pages)
-├── baklol3.html            # Baklol landing page source
-├── new website.html        # Creative Studio / Workshops landing page
-├── workshops.html          # Workshops listing and filter directory
-├── workshop-detail.html    # Workshop detail and booking page
-├── checkout.html           # Interactive checkout flow
-├── Container.png           # Baklol brand logo
-├── hero section.png        # Hero section graphic illustration
-├── dare down.png           # Dare Down box art
-├── maar daala.png          # Maar Daala box art
-├── lost and found.png      # Lost & Found box art
-├── quick wit.png           # Quick Wit box art
-├── .gitignore              # Git ignore rules for clean repository
-├── .gitattributes          # Cross-platform line endings & binary flags
-└── README.md               # Project documentation
+├── assets/
+│   └── images/                 # All optimized images & game box art
+│       ├── Container.png       # Baklol brand logo
+│       ├── hero section.png    # Hero section graphic illustration
+│       ├── dare down.png       # Dare Down box art
+│       ├── maar daala.png      # Maar Daala box art
+│       ├── lost and found.png  # Lost & Found box art
+│       ├── quick wit.png       # Quick Wit box art
+│       ├── pottery.png         # Workshop showcase graphics
+│       ├── painting.png
+│       ├── candles.png
+│       ├── crochet.png
+│       ├── resin_art.png
+│       ├── sketching.png
+│       └── ...
+├── index.html                  # Main landing page (entry point for GitHub Pages)
+├── baklol3.html                # Baklol landing page source
+├── new website.html            # Creative Studio / Workshops landing page
+├── workshops.html              # Workshops listing and filter directory
+├── workshop-detail.html        # Workshop detail and booking page
+├── checkout.html               # Interactive checkout flow
+├── .gitignore                  # Git ignore rules for clean repository
+├── .gitattributes              # Cross-platform line endings & binary flags
+└── README.md                   # Project documentation
 ```
 
 ---
