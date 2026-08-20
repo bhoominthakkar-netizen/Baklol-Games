@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta Tags -->
+  <title>Baklol | Games That Turn Simple Hangouts into Chaos</title>
+  <meta name="title" content="Baklol | Games That Turn Simple Hangouts into Chaos">
+  <meta name="description" content="High-energy, unfiltered party card games designed for social humans tired of doomscrolling. Dare Down, Maar Daala, Lost & Found, and Quick Wit.">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Baklol | Games That Turn Simple Hangouts into Chaos">
+  <meta property="og:description" content="High-energy, unfiltered party card games designed for social humans tired of doomscrolling.">
+  <meta property="og:image" content="hero%20section.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Baklol | Games That Turn Simple Hangouts into Chaos">
+  <meta property="twitter:description" content="High-energy, unfiltered party card games designed for social humans tired of doomscrolling.">
+  <meta property="twitter:image" content="hero%20section.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Container.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;900&family=Be+Vietnam+Pro:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: #FCF9F8;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #0F172A;
+      padding-top: 90px;
+    }
+
+    /* UTIL */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: 4px solid #0F172A;
+      box-shadow: 6px 6px 0px #0F172A;
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 0px #0F172A;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 2px 2px 0px #0F172A;
+    }
+
+    .btn-primary {
+      background: #F4D83B;
+      color: #0F172A;
+    }
+
+    .btn-coral {
+      background: #E65B46;
+      color: white;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .btn-outline {
+      background: white;
+      color: #0F172A;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      min-height: calc(100vh - 120px);
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 340px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #F4D83B;
+      padding: 6px 16px;
+      border: 4px solid #0F172A;
+      transform: rotate(-3deg);
+      margin-bottom: 20px;
+      font-weight: 700;
+      box-shadow: 4px 4px 0px #0F172A;
+    }
+
+    .hero h1 {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #1a2332;
+    }
+
+    .hero h2 {
+      color: #B02700;
+      margin: 10px 0;
+    }
+
+    .hero p {
+      margin: 20px 0;
+      color: #4D4632;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      margin-top: 30px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      font-weight: bold;
+    }
+
+    .hero-right {
+      flex: 1.2;
+      min-width: 340px;
+      text-align: center;
+    }
+
+    .hero-right img {
+      width: 100%;
+      max-width: 600px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* FLOAT ANIMATION */
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* WHAT IS BAKLOL */
+    .section-title {
+      text-align: center;
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 900;
+      font-size: 36px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #B02700;
+      margin-bottom: 40px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 240px;
+      max-width: 270px;
+      padding: 30px 20px;
+      border: 4px solid #0F172A;
+      box-shadow: 6px 6px 0px #0F172A;
+      transition: 0.2s;
+      text-align: left;
+    }
+
+    .card:nth-child(1) { transform: rotate(-2deg); }
+    .card:nth-child(2) { transform: rotate(2deg); }
+    .card:nth-child(3) { transform: rotate(-1deg); }
+    .card:nth-child(4) { transform: rotate(2deg); }
+
+    .card:hover {
+      transform: scale(1.05) rotate(0deg);
+      z-index: 10;
+      box-shadow: 10px 10px 0px #0F172A;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .blue {
+      background: #3D4B66;
+      color: white;
+    }
+
+    .red {
+      background: #E65B46;
+      color: white;
+    }
+
+    .green {
+      background: #90C3A5;
+    }
+
+    .yellow {
+      background: #F4D83B;
+    }
+
+    /* GAMES */
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .game-card {
+      border: 4px solid #0F172A;
+      box-shadow: 6px 6px 0px #0F172A;
+      padding: 24px;
+      background: white;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 10px 10px 0px #0F172A;
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 24px;
+      margin-top: 10px;
+    }
+
+    .game-card h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+    }
+
+    .game-card p {
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #E65B46;
+    }
+
+    .game-card .btn {
+      margin-top: auto;
+    }
+
+    /* CHAOS BOX */
+    .chaos-section {
+      background: #3D4B66;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      border-top: 4px solid #0F172A;
+      border-bottom: 4px solid #0F172A;
+    }
+
+    .chaos-section h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      font-family: 'Epilogue', sans-serif;
+    }
+
+    .chaos-sub {
+      color: #cbd5e1;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .chaos-box {
+      position: relative;
+      background: #F4D83B;
+      border: 4px solid white;
+      padding: 60px 30px;
+      margin: 0 auto 40px auto;
+      max-width: 800px;
+      z-index: 1;
+      color: #0F172A;
+      box-shadow: 8px 8px 0px rgba(0,0,0,0.3);
+    }
+
+    .chaos-box::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 100%;
+      height: 100%;
+      border: 4px solid white;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .chaos-question {
+      font-size: 80px;
+      font-weight: 900;
+      font-family: 'Epilogue', sans-serif;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .chaos-instruction {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .chaos-btn {
+      background: #E65B46;
+      color: white;
+      border: 4px solid white;
+      box-shadow: 6px 6px 0px #0F172A;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 16px 48px;
+      display: inline-block;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Space Grotesk', sans-serif;
+      user-select: none;
+    }
+
+    .chaos-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 10px 10px 0px #0F172A;
+    }
+
+    .chaos-btn:active {
+      transform: translateY(2px);
+      box-shadow: 2px 2px 0px #0F172A;
+    }
+
+    /* REVIEWS SECTION */
+    .reviews-section {
+      background: #F4D83B;
+      padding: 80px 20px;
+      border-bottom: 4px solid #0F172A;
+      text-align: center;
+    }
+
+    .reviews-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 60px;
+      color: #0F172A;
+      text-transform: uppercase;
+      font-family: 'Epilogue', sans-serif;
+    }
+
+    .reviews-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      position: relative;
+      background: white;
+      border: 4px solid #0F172A;
+      box-shadow: 8px 8px 0px #0F172A;
+      padding: 40px 30px;
+      text-align: left;
+      flex: 1;
+      min-width: 300px;
+      max-width: 350px;
+    }
+
+    .review-card.offset {
+      margin-top: 30px;
+    }
+
+    .quote-icon {
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      background: #F4D83B;
+      padding: 0 10px;
+      font-family: 'Epilogue', sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 0.6;
+    }
+    
+    .quote-blue { color: #3D4B66; text-shadow: 3px 3px 0px #0F172A; }
+    .quote-coral { color: #E65B46; text-shadow: 3px 3px 0px #0F172A; }
+    .quote-green { color: #90C3A5; text-shadow: 3px 3px 0px #0F172A; }
+
+    .review-text {
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 40px;
+      line-height: 1.5;
+    }
+
+    .review-author {
+      font-size: 14px;
+      font-weight: 700;
+      color: #E65B46;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #F4D83B;
+      border-bottom: 4px solid #0F172A;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      transition: 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 15px;
+      position: relative;
+      padding-bottom: 4px;
+      transition: 0.2s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: #E65B46;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      transform: scaleX(1);
+    }
+    
+    .nav-link:hover {
+      color: #E65B46;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-icon {
+      color: #0F172A;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-icon:hover {
+      transform: translateY(-4px);
+      color: #E65B46;
+    }
+
+    /* Mobile Hamburger */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .menu-toggle span {
+      width: 26px;
+      height: 3px;
+      background: #0F172A;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #121A2F;
+      padding: 40px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 4px solid #0F172A;
+    }
+
+    .footer-logo img {
+      height: 40px;
+      width: auto;
+      transition: 0.2s;
+    }
+
+    .footer-logo:hover img {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .footer-link:hover {
+      color: #F4D83B;
+    }
+
+    .footer-copy {
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 860px) {
+      .navbar {
+        padding: 14px 20px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #F4D83B;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 30px 20px;
+        border-bottom: 4px solid #0F172A;
+        transform: translateY(-150%);
+        transition: transform 0.3s ease-in-out;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .hero {
+        flex-direction: column;
+        padding-top: 20px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+      }
+
+      .review-card.offset {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#home" class="nav-logo">
+      <img src="Container.png" alt="Baklol Logo">
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">HOME</a>
+      <a href="#about" class="nav-link">WHAT IS BAKLOL?</a>
+      <a href="#games" class="nav-link">OUR GAMES</a>
+      <a href="#offers" class="nav-link">OFFERS</a>
+      <a href="#reviews" class="nav-link">REVIEWS</a>
+    </div>
+
+    <div class="nav-icons">
+      <!-- Cart Icon -->
+      <a href="#games" class="nav-icon" title="View Games" aria-label="Cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      </a>
+      
+      <!-- Mobile Menu Toggle -->
+      <div class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="container hero" id="home">
+    <div class="hero-left">
+      <div class="tag">🔥 PARTY ESSENTIAL</div>
+      <h1>Games that turn simple hangouts into unforgettable chaos.</h1>
+      <p>Unfiltered questions, wild dares, and hilarious moments made for real human connection.</p>
+
+      <div class="hero-buttons">
+        <a href="#games" class="btn btn-coral">BUY NOW</a>
+        <a href="#about" class="btn btn-outline">EXPLORE GAMES</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="hero%20section.png" alt="Baklol Game Cards" />
+    </div>
+  </section>
+
+  <!-- WHAT IS BAKLOL -->
+  <section class="container" id="about">
+    <h2 class="section-title">WHAT IS BAKLOL?</h2>
+    <p class="section-sub">These cause loud friendships.</p>
+
+    <div class="cards">
+      <div class="card blue">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+        <h3>Instant Chaos</h3>
+        <p>One card is all it takes to turn a boring dinner into a full-blown debate about your ex.</p>
+      </div>
+      <div class="card red">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M8 9.05v-.1"></path><path d="M16 9.05v-.1"></path><path d="M16 14c-.5 1.5-2.79 3-4 3s-3.5-1.5-4-3"></path><path d="M7 8l2 2"></path><path d="M17 8l-2 2"></path></svg>
+        <h3>No Filter</h3>
+        <p>We ask the questions you're too polite to ask. We provide the dares you're too scared to do.</p>
+      </div>
+      <div class="card green">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="8" r="1"></circle><circle cx="8" cy="14" r="1"></circle><circle cx="16" cy="14" r="1"></circle></svg>
+        <h3 style="color: #0F172A">Loud Memories</h3>
+        <p style="color: #0F172A">You won't remember the score, but you'll remember the time Sameer had to text his boss 'I love you'.</p>
+      </div>
+      <div class="card yellow">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px"><path d="m5.8 11.3 2.9-2.9a2 2 0 0 1 2.8 0 2 2 0 0 1 0 2.8l-2.9 2.9c-1.3 1.3-3 1.3-4.2 0-.8-.8-1-2.2 0-3.3l.1-.1Z"></path><path d="m9.3 14.8 5.4-5.4a2 2 0 0 1 2.8 0 2 2 0 0 1 0 2.8l-5.4 5.4"></path><path d="M19 5 15 9"></path><path d="M19 9 17 7"></path><path d="M15 5 13 7"></path></svg>
+        <h3 style="color: #0F172A">Real Human</h3>
+        <p style="color: #0F172A">Designed for high-energy social humans who are tired of doomscrolling together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="container" id="games">
+    <h2 class="section-title">OUR GAMES</h2>
+    <p class="section-sub">Pick your poison and let the games begin.</p>
+
+    <div class="games">
+      <div class="game-card">
+        <img src="dare%20down.png" alt="Dare Down Game Deck">
+        <h3>Dare Down</h3>
+        <p>₹599</p>
+        <a href="#offers" class="btn btn-primary">BUY NOW</a>
+      </div>
+
+      <div class="game-card">
+        <img src="maar%20daala.png" alt="Maar Daala Game Deck">
+        <h3>Maar Daala</h3>
+        <p>₹399</p>
+        <a href="#offers" class="btn btn-primary">BUY NOW</a>
+      </div>
+
+      <div class="game-card">
+        <img src="lost%20and%20found.png" alt="Lost and Found Game Deck">
+        <h3>Lost & Found</h3>
+        <p>₹399</p>
+        <a href="#offers" class="btn btn-primary">BUY NOW</a>
+      </div>
+
+      <div class="game-card">
+        <img src="quick%20wit.png" alt="Quick Wit Game Deck">
+        <h3>Quick Wit</h3>
+        <p>₹399</p>
+        <a href="#offers" class="btn btn-primary">BUY NOW</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAOS -->
+  <section class="chaos-section" id="offers">
+    <div class="container" style="padding: 0;">
+      <h2>TAP TO REVEAL CHAOS</h2>
+      <p class="chaos-sub">Get a random dare, question, or challenge from Baklol to unlock 10% OFF with code: <strong>BAKLOL10</strong></p>
+      
+      <div class="chaos-box">
+        <div id="chaosText">
+          <div class="chaos-question">?</div>
+          <div class="chaos-instruction">CLICK THE BUTTON BELOW TO REVEAL</div>
+        </div>
+      </div>
+
+      <div class="chaos-btn" onclick="revealChaos()">TRY IT</div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section" id="reviews">
+    <div class="container" style="padding: 0;">
+      <h2 class="reviews-title">REVIEWS</h2>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="quote-icon quote-blue">"</div>
+          <p class="review-text">2 friendships ended. Worth it.</p>
+          <p class="review-author">— ROHAN S.</p>
+        </div>
+        
+        <div class="review-card offset">
+          <div class="quote-icon quote-coral">"</div>
+          <p class="review-text">Loved the game concepts!! The chaos button was so much fun.</p>
+          <p class="review-author">— THE BRUNCH CREW</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="quote-icon quote-green">"</div>
+          <p class="review-text">Finally a game that isn't for boring people. It's loud, it's messy, it's Baklol.</p>
+          <p class="review-author">— NEHA P.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a href="#home" class="footer-logo">
+      <img src="Container.png" alt="Baklol Logo">
+    </a>
+    
+    <div class="footer-links">
+      <a href="#about" class="footer-link">ABOUT BAKLOL</a>
+      <a href="#games" class="footer-link">GAMES</a>
+      <a href="#offers" class="footer-link">OFFERS</a>
+      <a href="#reviews" class="footer-link">REVIEWS</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 BAKLOL GAMES. NO REFUNDS FOR BOREDOM.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+
+      // Close menu on link click
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+        });
+      });
+    }
+
+    // Active Navigation Link on Scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const currentId = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${currentId}`) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-120px 0px -50% 0px' });
+
+      sections.forEach(section => {
+        observer.observe(section);
+      });
+    });
+
+    const chaosList = [
+      "Text your crush right now: 'I have a secret' 😈",
+      "Roast the person to your left in under 10 seconds 🔥",
+      "Do 10 pushups or confess your most embarrassing memory 💀",
+      "Call a friend on loudspeaker and say 'I miss you' 😂",
+      "Show the last 3 photos in your camera roll to the group 📸",
+      "Let the group send a 1-word text to anyone on your contact list 📱",
+      "Speak in an accent for the next 3 rounds 🎭",
+      "Swap chairs with someone and imitate them for 2 minutes 🤪"
+    ];
+
+    function revealChaos() {
+      const random = chaosList[Math.floor(Math.random() * chaosList.length)];
+      const box = document.getElementById("chaosText");
+      box.innerHTML = `<div class="chaos-question" style="font-size: 28px; line-height: 1.4; padding: 10px;">${random}</div><div class="chaos-instruction" style="margin-top: 15px; color: #B02700;">🎁 Use code BAKLOL10 for 10% off!</div>`;
+    }
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clay & Coffee Basics | The Hobby Room</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #ff715b;
+            --butter: #ffeb99;
+            --cobalt: #1a4ae8;
+            --mint: #98ff98;
+            --peach: #ffcda2;
+            --lavender: #e6e6fa;
+            --dark: #121212;
+            --bg: #faf7f2;
+            --cursor-color: #1a4ae8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--peach) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--dark);
+            overflow-x: hidden;
+            width: 100%;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-weight: 900; line-height: 1.2; }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 24px; height: 24px; background-color: var(--cursor-color);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9999; transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: exclusion;
+        }
+        
+        .custom-cursor-follower {
+            width: 40px; height: 40px; border: 2px solid var(--cursor-color);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9998; transform: translate(-50%, -50%);
+            transition: transform 0.15s linear;
+        }
+
+        .cursor-hover {
+            width: 60px; height: 60px; background-color: var(--butter);
+            mix-blend-mode: normal; border: 2px solid var(--dark);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px; background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--dark); border-radius: 100px;
+            padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; box-shadow: 4px 4px 0px rgba(0,0,0,1); transition: 0.3s;
+        }
+
+        nav:hover { box-shadow: 6px 6px 0px var(--coral); }
+        .logo { font-size: 1.8rem; font-weight: 900; text-decoration: none; color: var(--dark); display: flex; align-items: center; gap: 5px; letter-spacing: -1px; }
+        .logo span { color: var(--coral); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 700; font-size: 1.1rem; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 4px; background: var(--cobalt); border-radius: 2px; transition: 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn {
+            background: var(--dark); color: white; border: 2px solid var(--dark);
+            padding: 12px 28px; border-radius: 50px; font-weight: 800; font-size: 1.1rem;
+            text-decoration: none; box-shadow: 4px 4px 0px var(--dark);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; border: none; font-family: inherit;
+            border: 2px solid var(--dark); cursor: none;
+        }
+
+        .btn:hover { transform: translate(-3px, -3px) scale(1.05); box-shadow: 7px 7px 0px var(--dark); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--dark); }
+
+        .btn-yellow { background: var(--butter); color: var(--dark); }
+        .btn-coral { background: var(--coral); color: var(--dark); }
+        .btn-mint { background: var(--mint); color: var(--dark); }
+        .btn-cobalt { background: var(--cobalt); color: white; }
+
+        /* Cinematic Hero Banner */
+        .hero-banner {
+            width: 100%; height: 60vh; min-height: 400px;
+            position: relative; display: flex; align-items: flex-end; justify-content: center;
+            padding-bottom: 50px; overflow: hidden;
+            border-bottom: 3px solid var(--dark);
+        }
+
+        .hero-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: 1; filter: brightness(0.8);
+            transition: transform 10s ease;
+        }
+
+        .hero-banner:hover .hero-img { transform: scale(1.05); }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(18, 18, 18, 0.9), transparent 80%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative; z-index: 3; text-align: center; color: white;
+            max-width: 800px; padding: 0 20px;
+        }
+
+        .category-badge {
+            background: var(--butter); color: var(--dark); padding: 5px 15px;
+            border-radius: 20px; font-weight: 800; border: 2px solid var(--dark);
+            box-shadow: 3px 3px 0px var(--dark); display: inline-block;
+            margin-bottom: 20px; transform: rotate(-3deg);
+        }
+
+        .hero-title { font-size: clamp(3rem, 6vw, 4.5rem); text-shadow: 2px 2px 0px var(--dark); margin-bottom: 10px; }
+        .hero-meta { display: flex; gap: 20px; justify-content: center; font-size: 1.1rem; font-weight: 600; }
+
+        /* Layout Container */
+        .layout-container {
+            max-width: 1200px; margin: 0 auto; padding: 60px 5%;
+            display: grid; grid-template-columns: 1fr 380px; gap: 50px;
+            align-items: start;
+        }
+
+        .main-content { display: flex; flex-direction: column; gap: 60px; }
+
+        /* General Section Styles */
+        .content-section {
+            background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+            border: 3px solid var(--dark); border-radius: 30px; padding: 40px;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+        }
+        
+        .section-heading { font-size: 2rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .section-heading::before { content: '✨'; font-size: 1.5rem; }
+
+        /* Overview */
+        .overview-text { font-size: 1.15rem; color: #444; line-height: 1.8; }
+        .tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+        .tag { background: white; border: 2px solid var(--dark); padding: 5px 15px; border-radius: 20px; font-weight: 600; }
+
+        /* Artist Profile */
+        .artist-card { display: flex; gap: 20px; align-items: center; }
+        .artist-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--dark); box-shadow: 4px 4px 0px var(--coral); }
+        .artist-info h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .artist-info p { color: #555; }
+
+        /* Interactive Gallery */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;
+        }
+        .gallery-item {
+            width: 100%; aspect-ratio: 1; border-radius: 15px; border: 2px solid var(--dark);
+            overflow: hidden; position: relative; cursor: pointer;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item::after {
+            content: '🔍'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 2rem; opacity: 0; transition: 0.3s; text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .gallery-item:hover::after { opacity: 1; }
+
+        /* Timeline */
+        .timeline { list-style: none; position: relative; padding-left: 30px; }
+        .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 4px; background: var(--mint); border-radius: 2px; border: 1px solid var(--dark); }
+        .timeline li { margin-bottom: 25px; position: relative; }
+        .timeline li::before {
+            content: ''; position: absolute; left: -34px; top: 5px; width: 16px; height: 16px;
+            background: var(--butter); border: 2px solid var(--dark); border-radius: 50%; box-shadow: 2px 2px 0px var(--dark);
+        }
+        .time-marker { font-weight: 900; font-family: 'Caveat', cursive; font-size: 1.5rem; color: var(--cobalt); }
+        .time-content { background: white; border: 2px solid var(--dark); padding: 10px 15px; border-radius: 15px; box-shadow: 3px 3px 0px rgba(0,0,0,0.1); margin-top: 5px; }
+
+        /* FAQ Accordion */
+        .faq-item { margin-bottom: 15px; border: 2px solid var(--dark); border-radius: 15px; background: white; overflow: hidden; }
+        .faq-question {
+            width: 100%; padding: 15px 20px; text-align: left; background: transparent; border: none; font-size: 1.1rem; font-weight: 800;
+            display: flex; justify-content: space-between; align-items: center; font-family: inherit;
+        }
+        .faq-question:hover { background: var(--bg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: white; }
+        .faq-answer p { padding: 0 20px 20px; color: #555; }
+        .faq-item.active .faq-answer { max-height: 200px; }
+        .faq-icon { transition: 0.3s; font-size: 1.5rem; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: var(--coral); }
+
+        /* Reviews */
+        .review-card { background: white; border: 2px solid var(--dark); padding: 20px; border-radius: 20px; box-shadow: 4px 4px 0px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .stars { color: #ffbc00; letter-spacing: 2px; }
+        .review-card p { font-style: italic; color: #444; }
+
+        /* Sticky Booking Panel */
+        .sidebar { position: relative; }
+        
+        .sticky-booking {
+            position: sticky; top: 100px;
+            background: white; border: 3px solid var(--dark); border-radius: 30px;
+            padding: 30px; box-shadow: 8px 8px 0px var(--dark);
+            z-index: 100; transition: transform 0.3s;
+        }
+
+        .booking-price { font-family: 'Caveat', cursive; font-size: 3.5rem; color: var(--coral); line-height: 1; margin-bottom: 20px; }
+        
+        .booking-form { display: flex; flex-direction: column; gap: 15px; }
+        
+        .form-group label { font-weight: 800; margin-bottom: 5px; display: block; }
+        .form-group select {
+            width: 100%; padding: 12px 15px; border: 2px solid var(--dark); border-radius: 15px;
+            font-family: inherit; font-size: 1rem; font-weight: 600; appearance: none;
+            background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 15px center;
+            background-size: 16px; outline: none;
+        }
+        .form-group select:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--lavender); }
+
+        .book-btn { width: 100%; padding: 15px; font-size: 1.3rem; margin-top: 10px; }
+
+        .guarantee { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 0.9rem; color: #666; margin-top: 15px; font-weight: 600; }
+
+        /* Lightbox */
+        .lightbox {
+            display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); align-items: center; justify-content: center; backdrop-filter: blur(5px);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .lightbox.active { display: flex; opacity: 1; }
+        .lightbox-img { max-width: 90%; max-height: 90%; border: 5px solid white; border-radius: 15px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: scale(0.9); transition: transform 0.3s ease; }
+        .lightbox.active .lightbox-img { transform: scale(1); }
+        .close-lightbox { position: absolute; top: 20px; right: 30px; font-size: 3rem; color: white; font-weight: bold; }
+
+        /* Mobile Fixes for Booking Panel */
+        @media (max-width: 992px) {
+            .layout-container { grid-template-columns: 1fr; padding-bottom: 120px; } /* extra padding for bottom panel */
+            
+            .sidebar { position: static; }
+            
+            .sticky-booking {
+                position: fixed; bottom: 0; left: 0; width: 100%;
+                border-radius: 30px 30px 0 0; border: none; border-top: 3px solid var(--dark);
+                box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+                padding: 15px 20px; z-index: 1000;
+                display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+                gap: 20px; background: white;
+            }
+            
+            .sticky-booking-header { display: flex; flex-direction: column; }
+            .booking-price { font-size: 2.5rem; margin-bottom: 0; }
+            .sticky-booking p { display: none; } /* Hide descriptions on mobile panel */
+            
+            .booking-form { flex-direction: row; width: auto; flex-grow: 1; align-items: center; justify-content: flex-end; }
+            .form-group { display: none; } /* Hide dropdowns on mobile collapsed view, they click Book to open a modal normally, but for now we simplify */
+            .book-btn { width: auto; padding: 12px 30px; margin-top: 0; }
+            .guarantee { display: none; }
+            
+            /* Responsive nav */
+            .nav-links { display: none; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2.5rem; }
+            .content-section { padding: 25px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged view">
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="new website.html" class="logo">The Hobby <span>Room</span></a>
+        <div class="nav-links">
+            <a href="new website.html#categories">Categories</a>
+            <a href="workshops.html">Workshops</a>
+            <a href="new website.html#gallery">Gallery</a>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <a href="#" class="btn btn-yellow">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner">
+        <img src="pottery.png" alt="Clay Workshop" class="hero-img">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="category-badge">Pottery</div>
+            <h1 class="hero-title">Clay & Coffee Basics</h1>
+            <div class="hero-meta">
+                <span>⭐ 4.9 (120 Reviews)</span>
+                <span>⏱️ 2.5 Hours</span>
+                <span>📍 The Hobby Room Studio</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="layout-container">
+        
+        <!-- Left Column: Content -->
+        <main class="main-content">
+            
+            <!-- Overview -->
+            <section class="content-section">
+                <h2 class="section-heading">What to Expect</h2>
+                <p class="overview-text">
+                    Get ready to get your hands messy! This beginner-friendly workshop is designed to teach you the fundamentals of wheel throwing and hand-building. No prior experience needed. We provide the clay, the tools, aprons, and infinite coffee or tea to keep your creative juices flowing. You'll create 1-2 functional pieces (like a mug or a bowl) which we will glaze and fire for you to pick up in 2 weeks.
+                </p>
+                <div class="tags">
+                    <span class="tag">Beginner Friendly</span>
+                    <span class="tag">Materials Included</span>
+                    <span class="tag">Free Coffee</span>
+                </div>
+            </section>
+
+            <!-- Artist Profile -->
+            <section class="content-section">
+                <h2 class="section-heading">Meet Your Instructor</h2>
+                <div class="artist-card">
+                    <img src="artist_mia.png" alt="Mia" class="artist-img">
+                    <div class="artist-info">
+                        <h3>Mia Ceramics</h3>
+                        <p>Mia is a local ceramicist who loves teaching the therapeutic art of clay. She believes everyone has an inner artist waiting to make a lopsided (but beautiful) mug.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Gallery -->
+            <section class="content-section">
+                <h2 class="section-heading">Workshop Vibes</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-src="pottery_hands.png">
+                        <img src="pottery_hands.png" alt="Gallery 1">
+                    </div>
+                    <div class="gallery-item" data-src="painting.png">
+                        <img src="painting.png" alt="Gallery 2">
+                    </div>
+                    <div class="gallery-item" data-src="pottery.png">
+                        <img src="pottery.png" alt="Gallery 3">
+                    </div>
+                    <div class="gallery-item" data-src="sketching.png">
+                        <img src="sketching.png" alt="Gallery 4">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timeline -->
+            <section class="content-section">
+                <h2 class="section-heading">The Itinerary</h2>
+                <ul class="timeline">
+                    <li>
+                        <div class="time-marker">00:00</div>
+                        <div class="time-content"><strong>Arrival & Coffee:</strong> Grab an apron, pick your spot, and get caffeinated.</div>
+                    </li>
+                    <li>
+                        <div class="time-marker">00:15</div>
+                        <div class="time-content"><strong>Demonstration:</strong> Mia shows you the basics of centering and pulling walls on the wheel.</div>
+                    </li>
+                    <li>
+                        <div class="time-marker">00:45</div>
+                        <div class="time-content"><strong>Get Messy:</strong> Your turn! Hands in the mud. Instructors will walk around to help.</div>
+                    </li>
+                    <li>
+                        <div class="time-marker">02:00</div>
+                        <div class="time-content"><strong>Details & Cleanup:</strong> Finalize your pieces, choose your glaze colors, and wash up.</div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Reviews -->
+            <section class="content-section">
+                <h2 class="section-heading">Love Notes</h2>
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>Sarah Jenkins</strong>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p>"Honestly the best Sunday activity. The studio is gorgeous, Mia is so patient, and my mug actually holds coffee! Highly recommend doing this with friends."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>David Kim</strong>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p>"Never touched clay before in my life. It was so relaxing to just disconnect from screens and make something physical. Great vibes."</p>
+                </div>
+            </section>
+
+            <!-- FAQ Accordion -->
+            <section class="content-section">
+                <h2 class="section-heading">Got Questions?</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">What should I wear? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Comfortable clothes you don't mind getting dirty! We provide aprons, but clay has a mind of its own. Also, trim your fingernails if possible—it makes throwing on the wheel much easier.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">When do I get my finished piece? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Pottery is a slow process! It needs to dry completely, be bisque fired, glazed, and then glaze fired. Your piece will be ready for pickup in about 3-4 weeks. We'll email you when it's ready.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do I need to bring anything? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Just yourself! We provide all the clay, tools, aprons, and coffee/tea.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Right Column: Sticky Booking Panel -->
+        <aside class="sidebar">
+            <div class="sticky-booking">
+                <div class="sticky-booking-header">
+                    <div class="booking-price">Rs 999</div>
+                    <p style="color: #666; font-weight: 600; margin-bottom: 20px;">Per person / 2.5 hours</p>
+                </div>
+                
+                <form class="booking-form" onsubmit="event.preventDefault(); alert('Booking confirmed! Check your email.');">
+                    <div class="form-group">
+                        <label>Select Date</label>
+                        <select>
+                            <option>Sat, Oct 12</option>
+                            <option>Sun, Oct 13</option>
+                            <option>Sat, Oct 19</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Time</label>
+                        <select>
+                            <option>10:00 AM - 12:30 PM</option>
+                            <option>2:00 PM - 4:30 PM</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-coral book-btn">Book Now</button>
+                    
+                    <div class="guarantee">
+                        <span>✨</span> 100% Fun Guaranteed
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="justify-content: center; font-size: 2.5rem; color: var(--mint); background: var(--dark);">The Hobby <span>Room</span></div>
+        <p style="color: #aaa; margin-top: 10px;">Find your next creative obsession.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorFollower = document.querySelector('.custom-cursor-follower');
+        
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+                setTimeout(() => { cursorFollower.style.left = e.clientX + 'px'; cursorFollower.style.top = e.clientY + 'px'; }, 50);
+            });
+
+            document.querySelectorAll('button, a, .gallery-item, select').forEach(el => {
+                el.addEventListener('mouseenter', () => { cursor.classList.add('cursor-hover'); cursorFollower.style.opacity = '0'; });
+                el.addEventListener('mouseleave', () => { cursor.classList.remove('cursor-hover'); cursorFollower.style.opacity = '1'; });
+            });
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Toggle current
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Interactive Lightbox Gallery
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.close-lightbox');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                lightboxImg.src = item.getAttribute('data-src');
+                lightbox.classList.add('active');
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // Booking Button Interaction (Button Press Effect)
+        const bookBtn = document.querySelector('.book-btn');
+        bookBtn.addEventListener('mousedown', () => {
+            bookBtn.style.transform = 'scale(0.95)';
+        });
+        bookBtn.addEventListener('mouseup', () => {
+            bookBtn.style.transform = 'scale(1.05)';
+        });
+
+    </script>
+</body>
+</html>

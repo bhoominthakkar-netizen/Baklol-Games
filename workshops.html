@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshops | The Hobby Room</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #ff715b;
+            --butter: #ffeb99;
+            --cobalt: #1a4ae8;
+            --mint: #98ff98;
+            --peach: #ffcda2;
+            --lavender: #e6e6fa;
+            --dark: #121212;
+            --bg: #faf7f2;
+            --cursor-color: #1a4ae8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--lavender) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--dark);
+            overflow-x: hidden; /* Prevents horizontal scrolling bugs */
+            width: 100%;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 24px; height: 24px;
+            background-color: var(--cursor-color);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 9999; transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: exclusion;
+        }
+        
+        .custom-cursor-follower {
+            width: 40px; height: 40px;
+            border: 2px solid var(--cursor-color);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 9998; transform: translate(-50%, -50%);
+            transition: transform 0.15s linear;
+        }
+
+        .cursor-hover {
+            width: 60px; height: 60px;
+            background-color: var(--butter);
+            mix-blend-mode: normal;
+            border: 2px solid var(--dark);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--dark); border-radius: 100px;
+            padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            transition: 0.3s;
+        }
+
+        nav:hover { box-shadow: 6px 6px 0px var(--mint); }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 900; text-decoration: none;
+            color: var(--dark); display: flex; align-items: center; gap: 5px; letter-spacing: -1px;
+        }
+        .logo span { color: var(--coral); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none; color: var(--dark); font-weight: 700; font-size: 1.1rem; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 4px;
+            background: var(--cobalt); border-radius: 2px; transition: 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn {
+            background: var(--dark); color: white; border: 2px solid var(--dark);
+            padding: 12px 28px; border-radius: 50px; font-weight: 800; font-size: 1.1rem;
+            text-decoration: none; box-shadow: 4px 4px 0px var(--dark);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; border: none; font-family: inherit;
+            border: 2px solid var(--dark);
+        }
+
+        .btn:hover { transform: translate(-3px, -3px) scale(1.05); box-shadow: 7px 7px 0px var(--dark); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--dark); }
+
+        .btn-yellow { background: var(--butter); color: var(--dark); }
+        .btn-coral { background: var(--coral); color: var(--dark); }
+        .btn-mint { background: var(--mint); color: var(--dark); }
+        .btn-cobalt { background: var(--cobalt); color: white; }
+
+        /* Header / Search Area */
+        .page-header {
+            padding: 160px 5% 60px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title .highlight {
+            background: var(--peach);
+            padding: 0 15px;
+            border-radius: 15px;
+            border: 3px solid var(--dark);
+            display: inline-block;
+            transform: rotate(2deg);
+            box-shadow: 5px 5px 0px var(--dark);
+        }
+
+        /* Search & Filters */
+        .search-filter-container {
+            background: white;
+            border: 3px solid var(--dark);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 8px 8px 0px var(--dark);
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+        }
+
+        /* Decorative sticker */
+        .search-filter-container::before {
+            content: 'Find your vibe';
+            position: absolute;
+            top: -20px; left: 30px;
+            background: var(--mint);
+            border: 2px solid var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+            box-shadow: 3px 3px 0px var(--dark);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 3px solid var(--dark);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            outline: none;
+            background: var(--bg);
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 0 5px var(--lavender);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-pill {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--dark);
+            background: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+        }
+
+        .filter-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 4px 4px 0px var(--dark);
+            background: var(--peach);
+        }
+
+        .filter-pill.active {
+            background: var(--dark);
+            color: white;
+            box-shadow: 4px 4px 0px var(--coral);
+        }
+
+        /* Workshops Grid */
+        .workshops-container {
+            padding: 20px 5% 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .workshop-card {
+            background: white;
+            border: 3px solid var(--dark);
+            border-radius: 25px;
+            padding: 15px;
+            box-shadow: 8px 8px 0px var(--dark);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 12px 12px 0px var(--cobalt);
+        }
+        
+        .workshop-card:nth-child(even):hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 12px 12px 0px var(--coral);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 220px;
+            border-radius: 15px;
+            border: 2px solid var(--dark);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+            display: block; /* Fix image container issues */
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+
+        .workshop-card:hover .card-img-wrapper img {
+            transform: scale(1.15);
+        }
+
+        /* Wishlist Heart Icon */
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: 2px solid var(--dark);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0px var(--dark);
+            transition: 0.3s;
+            z-index: 5;
+            padding: 0;
+        }
+
+        .wishlist-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--dark);
+            stroke-width: 2;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.15);
+            background: var(--peach);
+        }
+
+        .wishlist-btn.active svg {
+            fill: var(--coral);
+            stroke: var(--coral);
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .card-category-tag {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--butter);
+            padding: 5px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--dark);
+            font-size: 0.85rem;
+            font-weight: 800;
+            z-index: 5;
+            box-shadow: 2px 2px 0px var(--dark);
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+            gap: 10px;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .rating {
+            background: var(--bg);
+            padding: 4px 8px;
+            border-radius: 10px;
+            border: 2px solid var(--dark);
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .artist {
+            color: #555;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .duration {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--coral);
+        }
+
+        .view-btn {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* Empty State */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border: 3px solid var(--dark);
+            border-radius: 30px;
+            box-shadow: 8px 8px 0px var(--dark);
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--bg);
+            padding: 60px 5% 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .search-bar { flex-direction: column; }
+            .btn-cobalt { width: 100%; }
+            .page-title { font-size: 3rem; }
+            .custom-cursor, .custom-cursor-follower { display: none !important; }
+            * { cursor: auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="new website.html" class="logo">The Hobby <span>Room</span></a>
+        <div class="nav-links">
+            <a href="new website.html#categories">Categories</a>
+            <a href="#">Workshops</a>
+            <a href="new website.html#gallery">Gallery</a>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <a href="#" class="btn btn-yellow">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="page-header">
+        <h1 class="page-title">Find Your Next <br><span class="highlight">Obsession</span></h1>
+        
+        <div class="search-filter-container">
+            <div class="search-bar">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search workshops (e.g., pottery, acrylic...)">
+                <button class="btn btn-cobalt" id="searchBtn">Search</button>
+            </div>
+            
+            <div class="filters" id="filterContainer">
+                <button class="filter-pill active" data-category="all">All</button>
+                <button class="filter-pill" data-category="pottery">Pottery</button>
+                <button class="filter-pill" data-category="painting">Painting</button>
+                <button class="filter-pill" data-category="candles">Candle Making</button>
+                <button class="filter-pill" data-category="crochet">Crochet</button>
+                <button class="filter-pill" data-category="resin">Resin Art</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Workshops Grid -->
+    <main class="workshops-container" id="workshopsGrid">
+        
+        <!-- Card 1 -->
+        <article class="workshop-card" data-category="pottery" data-title="Clay & Coffee Basics">
+            <div class="card-img-wrapper">
+                <img src="pottery.png" alt="Clay Basics">
+                <div class="card-category-tag" style="background: var(--butter);">Pottery</div>
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+            </div>
+            <div class="card-info">
+                <div class="card-header">
+                    <h3>Clay & Coffee Basics</h3>
+                    <span class="rating">⭐ 4.9 (120)</span>
+                </div>
+                <p class="artist">🏺 by Mia Ceramics</p>
+                <div class="card-meta">
+                    <span class="duration">⏱️ 2.5 Hours</span>
+                    <span class="price">Rs 999</span>
+                </div>
+                <button class="btn btn-coral view-btn">View Details</button>
+            </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="workshop-card" data-category="painting" data-title="Neon Abstract Painting">
+            <div class="card-img-wrapper">
+                <img src="painting.png" alt="Painting">
+                <div class="card-category-tag" style="background: var(--mint);">Painting</div>
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+            </div>
+            <div class="card-info">
+                <div class="card-header">
+                    <h3>Neon Abstract Painting</h3>
+                    <span class="rating">⭐ 4.8 (85)</span>
+                </div>
+                <p class="artist">🎨 by Color Splash Studio</p>
+                <div class="card-meta">
+                    <span class="duration">⏱️ 2 Hours</span>
+                    <span class="price">Rs 799</span>
+                </div>
+                <button class="btn btn-mint view-btn">View Details</button>
+            </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="workshop-card" data-category="crochet" data-title="Chunky Tote Bag Crochet">
+            <div class="card-img-wrapper">
+                <img src="crochet.png" alt="Crochet">
+                <div class="card-category-tag" style="background: var(--peach);">Crochet</div>
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+            </div>
+            <div class="card-info">
+                <div class="card-header">
+                    <h3>Chunky Tote Bag</h3>
+                    <span class="rating">⭐ 5.0 (42)</span>
+                </div>
+                <p class="artist">🧶 by Cozy Yarns</p>
+                <div class="card-meta">
+                    <span class="duration">⏱️ 3 Hours</span>
+                    <span class="price">Rs 899</span>
+                </div>
+                <button class="btn btn-yellow view-btn">View Details</button>
+            </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="workshop-card" data-category="resin" data-title="Fluid Resin Coasters">
+            <div class="card-img-wrapper">
+                <img src="resin_art.png" alt="Resin Art">
+                <div class="card-category-tag" style="background: var(--lavender);">Resin Art</div>
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+            </div>
+            <div class="card-info">
+                <div class="card-header">
+                    <h3>Fluid Resin Coasters</h3>
+                    <span class="rating">⭐ 4.7 (65)</span>
+                </div>
+                <p class="artist">🌊 by Ocean Flow</p>
+                <div class="card-meta">
+                    <span class="duration">⏱️ 1.5 Hours</span>
+                    <span class="price">Rs 850</span>
+                </div>
+                <button class="btn btn-cobalt view-btn">View Details</button>
+            </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="workshop-card" data-category="candles" data-title="Sculptural Soy Candles">
+            <div class="card-img-wrapper">
+                <img src="candles.png" alt="Candles">
+                <div class="card-category-tag" style="background: var(--coral); color: white;">Candles</div>
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+            </div>
+            <div class="card-info">
+                <div class="card-header">
+                    <h3>Sculptural Soy Candles</h3>
+                    <span class="rating">⭐ 4.9 (90)</span>
+                </div>
+                <p class="artist">🕯️ by Wick & Wax</p>
+                <div class="card-meta">
+                    <span class="duration">⏱️ 2 Hours</span>
+                    <span class="price">Rs 750</span>
+                </div>
+                <button class="btn btn-yellow view-btn">View Details</button>
+            </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="workshop-card" data-category="pottery" data-title="Advanced Wheel Throwing">
+            <div class="card-img-wrapper">
+                <img src="pottery.png" alt="Advanced Pottery">
+                <div class="card-category-tag" style="background: var(--butter);">Pottery</div>
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+            </div>
+            <div class="card-info">
+                <div class="card-header">
+                    <h3>Advanced Wheel Throwing</h3>
+                    <span class="rating">⭐ 4.9 (200)</span>
+                </div>
+                <p class="artist">🏺 by Mia Ceramics</p>
+                <div class="card-meta">
+                    <span class="duration">⏱️ 4 Hours</span>
+                    <span class="price">Rs 950</span>
+                </div>
+                <button class="btn btn-coral view-btn">View Details</button>
+            </div>
+        </article>
+
+        <!-- Empty State Message -->
+        <div class="no-results" id="noResults">
+            <h2>Oops! No workshops found. 🙈</h2>
+            <p style="font-size: 1.2rem; margin-top: 10px;">Try searching for something else or clear the filters.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="justify-content: center; font-size: 2.5rem; color: var(--mint);">The Hobby <span>Room</span></div>
+        <p style="color: #aaa; margin-top: 10px;">Find your next creative obsession.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorFollower = document.querySelector('.custom-cursor-follower');
+        
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                setTimeout(() => {
+                    cursorFollower.style.left = e.clientX + 'px';
+                    cursorFollower.style.top = e.clientY + 'px';
+                }, 50);
+            });
+
+            // Hover interactions
+            const hoverElements = document.querySelectorAll('button, a, .workshop-card, input');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('cursor-hover');
+                    cursorFollower.style.opacity = '0';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('cursor-hover');
+                    cursorFollower.style.opacity = '1';
+                });
+            });
+        }
+
+        // Wishlist Toggle
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // prevent card click if any
+                btn.classList.toggle('active');
+            });
+        });
+
+        // Filter and Search Logic
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const cards = document.querySelectorAll('.workshop-card');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        function filterWorkshops() {
+            const activeFilter = document.querySelector('.filter-pill.active').dataset.category;
+            const searchTerm = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.dataset.category;
+                const title = card.dataset.title.toLowerCase();
+                
+                const matchesFilter = activeFilter === 'all' || category === activeFilter;
+                const matchesSearch = title.includes(searchTerm);
+
+                if (matchesFilter && matchesSearch) {
+                    card.style.display = 'flex';
+                    // Trigger a tiny animation re-flow
+                    card.style.animation = 'none';
+                    card.offsetHeight; /* trigger reflow */
+                    card.style.animation = null; 
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        // Category Pill Click
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                filterWorkshops();
+            });
+        });
+
+        // Search Input Keyup
+        searchInput.addEventListener('input', filterWorkshops);
+
+    </script>
+</body>
+</html>
